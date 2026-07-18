@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programs2Table · večjezično</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #eef4fa, #d7e1ed);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: #0b1a2e;
+    }
+
+    .card {
+      width: min(820px, 100%);
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px -8px rgba(0, 20, 40, 0.25), 0 8px 20px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(2px);
+    }
+
+    /* header */
+    .card-header {
+      background: linear-gradient(145deg, #f8fcff, #eef4fa);
+      padding: 1rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(180, 198, 218, 0.4);
+      min-height: 80px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      background: #1a2b4c;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #1d3358, #0f1f3a);
+      box-shadow: 0 4px 8px rgba(0, 20, 40, 0.2);
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.3px;
+      background: linear-gradient(145deg, #10213a, #27416b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      display: block;
+      font-weight: 400;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      color: #4c617b;
+      margin-top: 0.1rem;
+      -webkit-text-fill-color: #4c617b;
+      background: none;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      padding: 0.6rem 1.5rem;
+      border: none;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: white;
+      color: #1f334c;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      border: 1px solid #d3dfed;
+      transition: all 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-width: 110px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: #1a3b5c;
+      border: 1px solid #1a3b5c;
+      color: white;
+      box-shadow: 0 6px 14px rgba(22, 60, 110, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #0f2a44;
+      border-color: #0f2a44;
+      transform: scale(0.97);
+      box-shadow: 0 4px 10px rgba(22, 60, 110, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: #edf4fc;
+      border-color: #b6cde0;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    /* jezikovne zastavice */
+    .lang-switcher {
+      display: flex;
+      gap: 0.3rem;
+      align-items: center;
+      padding: 0.2rem 0.5rem;
+      background: white;
+      border-radius: 40px;
+      border: 1px solid #d3dfed;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.2rem;
+      padding: 0.2rem 0.4rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.2s;
+      opacity: 0.5;
+      line-height: 1;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .lang-btn:hover {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+
+    .lang-btn.active {
+      opacity: 1;
+      background: #e8eff8;
+      padding: 0.2rem 0.5rem;
+    }
+
+    /* body */
+    .card-body {
+      padding: 2rem 1.75rem 2.25rem;
+    }
+
+    /* dropzone - brez okvirja */
+    .dropzone-wrapper {
+      width: 100%;
+    }
+
+    .dropzone {
+      border: none;
+      border-radius: 0;
+      padding: 2rem 1.5rem;
+      background: transparent;
+      text-align: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      color: #2d4a6a;
+    }
+
+    .dropzone.dragover {
+      background: rgba(30, 80, 140, 0.04);
+      border-radius: 1.5rem;
+      transform: translateY(-1px);
+    }
+
+    .dropzone strong {
+      color: #1a3b5c;
+      font-weight: 600;
+    }
+
+    .dropzone-icon {
+      font-size: 3rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      opacity: 0.7;
+    }
+
+    .dropzone-sub {
+      font-size: 0.85rem;
+      color: #6a88a4;
+      margin-top: 0.4rem;
+    }
+
+    .dropzone code {
+      background: transparent;
+      padding: 0.15rem 0.5rem;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: #1d3b5a;
+      border: 1px solid #d0dff0;
+    }
+
+    .dropzone input[type="file"] {
+      display: none;
+    }
+
+    .file-list {
+      margin-top: 1rem;
+      padding: 0.8rem 1.2rem;
+      background: #f6faff;
+      border-radius: 60px;
+      border: 1px solid #e0eaf5;
+      font-size: 0.9rem;
+      color: #1b3c5c;
+      min-height: 3.8rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.6rem;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.01);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .file-list span {
+      background: #e2edfb;
+      padding: 0.25rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #113252;
+      border: 1px solid #c6dcf2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .file-list .empty-message {
+      color: #647d99;
+      font-weight: 400;
+    }
+
+    .badge-file {
+      background: #eef4fa;
+      border-radius: 40px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #20456b;
+      border: 1px solid #d0dff0;
+    }
+
+    .section-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1d3b5a;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* responsive */
+    @media (max-width: 820px) {
+      .card-header {
+        flex-wrap: wrap;
+        min-height: auto;
+        padding: 1rem 1.25rem;
+      }
+      
+      .header-left {
+        flex: 1;
+        min-width: 200px;
+      }
+      
+      .header-right {
+        flex: 1;
+        min-width: 280px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      
+      .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      
+      .btn {
+        min-width: 100px;
+        padding: 0.5rem 1.2rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+      }
+      
+      .header-left {
+        justify-content: center;
+        min-width: unset;
+      }
+      
+      .header-right {
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        min-width: unset;
+        gap: 0.6rem;
+      }
+      
+      .header-actions {
+        justify-content: center;
+        width: 100%;
+      }
+      
+      .btn {
+        min-width: 90px;
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        flex: 1;
+        max-width: 150px;
+      }
+      
+      .lang-switcher {
+        padding: 0.15rem 0.4rem;
+      }
+      
+      .lang-btn {
+        font-size: 1rem;
+        min-width: 24px;
+        padding: 0.15rem 0.3rem;
+      }
+      
+      .lang-btn.active {
+        padding: 0.15rem 0.4rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 0.6rem; }
+      .card-body { padding: 1.2rem; }
+      .dropzone { padding: 1.5rem 0.8rem; }
+      
+      .brand-text {
+        font-size: 1.1rem;
+        white-space: normal;
+      }
+      
+      .brand-sub {
+        font-size: 0.65rem;
+        white-space: normal;
+      }
+      
+      .btn {
+        min-width: 70px;
+        font-size: 0.75rem;
+        padding: 0.4rem 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- header -->
+    <div class="card-header">
+      <div class="header-left">
+        <div class="brand-icon">⌘</div>
+        <div>
+          <span class="brand-text">Programs2Table</span>
+          <span class="brand-sub" id="brand-sub">naloži · pretvori · izvozi</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="lang-switcher">
+          <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
+          <button class="lang-btn" data-lang="de" title="Deutsch">🇩🇪</button>
+          <button class="lang-btn" data-lang="it" title="Italiano">🇮🇹</button>
+          <button class="lang-btn" data-lang="es" title="Español">🇪🇸</button>
+          <button class="lang-btn active" data-lang="sl" title="Slovenščina">🇸🇮</button>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-outline" type="button" id="export-btn">Izvozi</button>
+          <button class="btn btn-primary" type="submit" form="convert-form" id="convert-btn">Pretvori</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- body -->
+    <div class="card-body">
+      <!-- NALAGANJE DATOTEK (dropzone) -->
+      <div class="section-title" id="section-title">
+        <span>📤 Naloži programske datoteke</span>
+      </div>
+
+      <form id="convert-form" action="/convert" method="post" enctype="multipart/form-data" class="dropzone-wrapper">
+        <input type="hidden" id="language-input" name="language" value="sl">
+        <label class="dropzone" id="dropzone" for="file-input">
+          <div class="dropzone-icon">📂</div>
+          <div id="dropzone-text"><strong>Spusti datoteke sem</strong> ali klikni za izbiro</div>
+          <div class="dropzone-sub" id="dropzone-sub">
+            Sprejeti: <code>.zip</code> arhivi in posamezne <code>.j</code> datoteke
+          </div>
+          <input id="file-input" name="zip_file" type="file" accept=".zip,.j" multiple>
+        </label>
+
+        <div class="file-list" id="file-list">
+          <span class="empty-message" id="empty-message">✦ Nobena datoteka še ni izbrana</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Prevodi
+      const translations = {
+        en: {
+          brand_sub: 'upload · convert · export',
+          section_title: '📤 Upload program files',
+          dropzone_text: '<strong>Drop files here</strong> or click to browse',
+          dropzone_sub: 'Accepted: <code>.zip</code> archives and individual <code>.j</code> files',
+          empty_message: '✦ No files selected yet',
+          export_btn: 'Export',
+          convert_btn: 'Convert'
+        },
+        de: {
+          brand_sub: 'hochladen · konvertieren · exportieren',
+          section_title: '📤 Programmdateien hochladen',
+          dropzone_text: '<strong>Dateien hier ablegen</strong> oder klicken zum Durchsuchen',
+          dropzone_sub: 'Akzeptiert: <code>.zip</code> Archive und einzelne <code>.j</code> Dateien',
+          empty_message: '✦ Noch keine Dateien ausgewählt',
+          export_btn: 'Exportieren',
+          convert_btn: 'Konvertieren'
+        },
+        it: {
+          brand_sub: 'carica · converti · esporta',
+          section_title: '📤 Carica file di programma',
+          dropzone_text: '<strong>Trascina i file qui</strong> o clicca per sfogliare',
+          dropzone_sub: 'Accettati: archivi <code>.zip</code> e singoli file <code>.j</code>',
+          empty_message: '✦ Nessun file ancora selezionato',
+          export_btn: 'Esporta',
+          convert_btn: 'Converti'
+        },
+        es: {
+          brand_sub: 'cargar · convertir · exportar',
+          section_title: '📤 Subir archivos de programa',
+          dropzone_text: '<strong>Suelta los archivos aquí</strong> o haz clic para buscar',
+          dropzone_sub: 'Aceptados: archivos <code>.zip</code> y archivos individuales <code>.j</code>',
+          empty_message: '✦ Ningún archivo seleccionado aún',
+          export_btn: 'Exportar',
+          convert_btn: 'Convertir'
+        },
+        sl: {
+          brand_sub: 'naloži · pretvori · izvozi',
+          section_title: '📤 Naloži programske datoteke',
+          dropzone_text: '<strong>Spusti datoteke sem</strong> ali klikni za izbiro',
+          dropzone_sub: 'Sprejeti: <code>.zip</code> arhivi in posamezne <code>.j</code> datoteke',
+          empty_message: '✦ Nobena datoteka še ni izbrana',
+          export_btn: 'Izvozi',
+          convert_btn: 'Pretvori'
+        }
+      };
+
+      let currentLang = 'sl';
+
+      // Elementi
+      const brandSub = document.getElementById('brand-sub');
+      const sectionTitle = document.getElementById('section-title');
+      const dropzoneText = document.getElementById('dropzone-text');
+      const dropzoneSub = document.getElementById('dropzone-sub');
+      const emptyMessage = document.getElementById('empty-message');
+      const exportBtn = document.getElementById('export-btn');
+      const convertBtn = document.getElementById('convert-btn');
+      const languageInput = document.getElementById('language-input');
+      const langBtns = document.querySelectorAll('.lang-btn');
+
+      // Funkcija za posodobitev jezika
+      function setLanguage(lang) {
+        if (!translations[lang]) return;
+        currentLang = lang;
+        const t = translations[lang];
+
+        languageInput.value = lang;
+        brandSub.textContent = t.brand_sub;
+        sectionTitle.innerHTML = t.section_title;
+        dropzoneText.innerHTML = t.dropzone_text;
+        dropzoneSub.innerHTML = t.dropzone_sub;
+        emptyMessage.textContent = t.empty_message;
+        exportBtn.textContent = t.export_btn;
+        convertBtn.textContent = t.convert_btn;
+
+        // Posodobi aktivni gumb
+        langBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        // Posodobi file-list, če so datoteke izbrane
+        updateFileList();
+      }
+
+      // Dropzone logika
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('file-input');
+      const fileList = document.getElementById('file-list');
+
+      function updateFileList() {
+        const files = Array.from(fileInput.files || []);
+        if (files.length === 0) {
+          const t = translations[currentLang];
+          fileList.innerHTML = `<span class="empty-message">${t.empty_message}</span>`;
+          return;
+        }
+        const fragment = document.createDocumentFragment();
+        files.forEach((file) => {
+          const chip = document.createElement('span');
+          const ext = file.name.split('.').pop().toUpperCase();
+          chip.textContent = `${file.name} `;
+          const badge = document.createElement('span');
+          badge.className = 'badge-file';
+          badge.textContent = ext;
+          chip.appendChild(badge);
+          fragment.appendChild(chip);
+        });
+        fileList.innerHTML = '';
+        fileList.appendChild(fragment);
+      }
+
+      // Event listenerji za jezik
+      langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLanguage(btn.dataset.lang);
+        });
+      });
+
+      // Drag & drop
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        });
+      });
+
+      ['dragleave', 'dragend', 'drop'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+        });
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (e.dataTransfer?.files?.length) {
+          fileInput.files = e.dataTransfer.files;
+          updateFileList();
+        }
+      });
+
+      fileInput.addEventListener('change', updateFileList);
+
+      fileList.addEventListener('click', () => {
+        fileInput.click();
+      });
+      fileList.style.cursor = 'pointer';
+
+      // Inicializacija s slovenščino
+      setLanguage('sl');
+    })();
+  </script>
+</body>
+</html>
